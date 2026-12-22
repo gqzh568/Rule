@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 import json
 import datetime
@@ -10,14 +11,35 @@ STATUS_FILE = os.path.join(REPO_ROOT, "STATUS.md")
 
 file_paths = ["China-rule", "Proxy-rule", "Reject-rule"]
 
+# 纯域名行（如 .example.com 或 example.com）转成规则时用的策略，按目录区分
+PLAIN_DOMAIN_POLICY = {
+    "Reject-rule": "REJECT",
+    "Proxy-rule": "PROXY",
+    "China-rule": "DIRECT",
+}
+
+DOMAIN_RE = re.compile(r"^\.?([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$")
+
 
 def fail(message):
     print("ERROR: " + message, flush=True)
     sys.exit(1)
 
 
+def normalize_line(line, dirname):
+    """把纯域名行转成 DOMAIN-SUFFIX 规则；已是规则格式的原样保留。"""
+    if "," in line:
+        return line
+    if DOMAIN_RE.match(line):
+        domain = line.lstrip(".").lower()
+        policy = PLAIN_DOMAIN_POLICY.get(dirname, "REJECT")
+        return "DOMAIN-SUFFIX,%s,%s" % (domain, policy)
+    return line
+
+
 def merge_and_deduplicate_files(path):
-    summary_name = os.path.basename(path) + ".list"
+    dirname = os.path.basename(path)
+    summary_name = dirname + ".list"
     output_file_path = os.path.join(path, summary_name)
     data_set = set()
     source_files = []
@@ -33,7 +55,7 @@ def merge_and_deduplicate_files(path):
             for raw_line in in_f:
                 line = raw_line.strip()
                 if line and not line.startswith("#"):
-                    data_set.add(line)
+                    data_set.add(normalize_line(line, dirname))
 
     if not source_files:
         fail("%s 里没有可用的规则文件，拒绝生成空的汇总文件" % path)
