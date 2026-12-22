@@ -1,6 +1,6 @@
 # 规则运行状态
 
-- 本次检查：2026-12-22 18:21:19 UTC
+- 本次检查：2026-12-22 18:41:43 UTC
 - 规则源：blackmatrix7/ios_rule_script (master) + elnfnoosm/iOS_network
 - 上游最后提交：2026-10-27T21:45:18Z
 - 状态：上游已 **55 天** 没有新提交，规则内容暂时不会再变化（你的自动任务仍在正常运行）
@@ -33,7 +33,3 @@
 | rule/China-rule/China-rule.list | 123113 | 2 |
 | rule/Proxy-rule/Proxy-rule.list | 36616 | 6 |
 | rule/Reject-rule/Reject-rule.list | 300719 | 5 |
-
----
-
-上游长时间停更时，自动任务会在本仓库提一个 issue 提醒。
