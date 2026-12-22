@@ -18,7 +18,8 @@ PLAIN_DOMAIN_POLICY = {
     "China-rule": "DIRECT",
 }
 
-DOMAIN_RE = re.compile(r"^\.?([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$")
+DOMAIN_RE = re.compile(r"^\.?([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)+([A-Za-z]{2,}|xn--[A-Za-z0-9-]+)$")
+IP_RE = re.compile(r"^(\d{1,3}\.){3}\d{1,3}$")
 
 
 def fail(message):
@@ -30,6 +31,9 @@ def normalize_line(line, dirname):
     """把纯域名行转成 DOMAIN-SUFFIX 规则；已是规则格式的原样保留。"""
     if "," in line:
         return line
+    if IP_RE.match(line):
+        policy = PLAIN_DOMAIN_POLICY.get(dirname, "REJECT")
+        return "IP-CIDR,%s/32,%s" % (line, policy)
     if DOMAIN_RE.match(line):
         domain = line.lstrip(".").lower()
         policy = PLAIN_DOMAIN_POLICY.get(dirname, "REJECT")
@@ -112,13 +116,7 @@ def build_status(meta, results):
     for dirname, count, source_count in results:
         lines.append("| rule/%s/%s.list | %s | %s |" % (dirname, dirname, count, source_count))
 
-    lines += [
-        "",
-        "---",
-        "",
-        "上游长时间停更时，自动任务会在本仓库提一个 issue 提醒。",
-        "",
-    ]
+    lines.append("")
     return "\n".join(lines)
 
 
