@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: write
-  issues: write
+  
 
 # 与现有 Rule_Generate 共用同一组，保证两个任务不会同时 push 造成冲突
 concurrency:
