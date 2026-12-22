@@ -18,7 +18,8 @@ REJECT_RULES = {
     "Advertising": RULE_URL + "Advertising/Advertising.list",
     "Advertising_Domain": RULE_URL + "Advertising/Advertising_Domain.list",
     "Privacy": RULE_URL + "Privacy/Privacy.list",
-    "Privacy_Domain": RULE_URL + "Privacy/Privacy_Domain.list"
+    "Privacy_Domain": RULE_URL + "Privacy/Privacy_Domain.list",
+    "elnfnoosm_Reject": "https://raw.githubusercontent.com/elnfnoosm/iOS_network/main/rule/Reject-rule/Reject-rule.list"
 }
 PROXY_RULES = {
     "GlobalMedia": RULE_URL + "GlobalMedia/GlobalMedia.list",
@@ -106,14 +107,14 @@ def main():
             if os.path.exists(target):
                 shutil.rmtree(target)
             shutil.move(os.path.join(temp_dir, dirname), target)
-        print("12 个规则文件全部下载并校验通过", flush=True)
+        print("13 个规则文件全部下载并校验通过", flush=True)
     finally:
         shutil.rmtree(temp_dir, ignore_errors=True)
 
     last_commit, stale_days = upstream_info()
     meta = {
         "checked_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
-        "upstream_repo": "blackmatrix7/ios_rule_script (master)",
+        "upstream_repo": "blackmatrix7/ios_rule_script (master) + elnfnoosm/iOS_network",
         "upstream_last_commit": last_commit,
         "stale_days": stale_days,
         "downloaded": line_counts
