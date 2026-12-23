@@ -19,9 +19,9 @@
 
 | 用途 | 订阅链接 |
 | --- | --- |
-| 国内直连 | https://raw.githubusercontent.com/elnfnoosm/iOS_network/main/rule/China-rule/China-rule.list |
-| 国际加速 | https://raw.githubusercontent.com/elnfnoosm/iOS_network/main/rule/Proxy-rule/Proxy-rule.list |
-| 广告拦截 | https://raw.githubusercontent.com/elnfnoosm/iOS_network/main/rule/Reject-rule/Reject-rule.list |
+| 国内直连 | https://raw.githubusercontent.com/gqzh568/Rule/main/rule/China-rule/China-rule.list |
+| 国际加速 | https://raw.githubusercontent.com/egqzh568/Rule/main/rule/Proxy-rule/Proxy-rule.list |
+| 广告拦截 | https://raw.githubusercontent.com/gqzh568/Rule/main/rule/Reject-rule/Reject-rule.list |
 
 这三条由本仓库 `rule/` 目录提供，被很多人引用。
 配置与插件的同步任务永远不会改动它们。
