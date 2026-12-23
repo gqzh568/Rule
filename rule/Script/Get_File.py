@@ -19,7 +19,7 @@ REJECT_RULES = {
     "Advertising_Domain": RULE_URL + "Advertising/Advertising_Domain.list",
     "Privacy": RULE_URL + "Privacy/Privacy.list",
     "Privacy_Domain": RULE_URL + "Privacy/Privacy_Domain.list",
-    "elnfnoosm_Reject": "https://raw.githubusercontent.com/egqzh568/Rule/main/rule/Reject-rule/Reject-rule.list"
+    "elnfnoosm_Reject": "https://raw.githubusercontent.com/elnfnoosm/iOS_network/main/rule/Reject-rule/Reject-rule.list"
 }
 PROXY_RULES = {
     "GlobalMedia": RULE_URL + "GlobalMedia/GlobalMedia.list",
@@ -114,7 +114,7 @@ def main():
     last_commit, stale_days = upstream_info()
     meta = {
         "checked_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
-        "upstream_repo": "blackmatrix7/ios_rule_script (master) + egqzh568/Rule",
+        "upstream_repo": "blackmatrix7/ios_rule_script (master) + elnfnoosm/iOS_network",
         "upstream_last_commit": last_commit,
         "stale_days": stale_days,
         "downloaded": line_counts
