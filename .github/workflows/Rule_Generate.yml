@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [ "main" ]
   repository_dispatch:
-    types: [rule-trigger]
+    types: [rule-cron-cf]
   workflow_dispatch:
   
 permissions:
