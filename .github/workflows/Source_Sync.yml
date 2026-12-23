@@ -2,7 +2,7 @@ name: Source_Sync
 
 on:
   schedule:
-    - cron: '30 2 * * *'
+    - cron: '17 2 * * *'
   workflow_dispatch:
 
 permissions:
