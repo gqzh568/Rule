@@ -107,7 +107,7 @@ def main():
             if os.path.exists(target):
                 shutil.rmtree(target)
             shutil.move(os.path.join(temp_dir, dirname), target)
-        print("14 个规则文件全部下载并校验通过", flush=True)
+        print("13 个规则文件全部下载并校验通过", flush=True)
     finally:
         shutil.rmtree(temp_dir, ignore_errors=True)
 
