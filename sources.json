@@ -10,9 +10,9 @@
     "ShadowRocket": {"config": "Config", "plugins": "Module", "plugin_name": "模块", "plugin_ext": ".module", "config_ext": ".conf"}
   },
   "rule_links": {
-    "China": "https://raw.githubusercontent.com/elnfnoosm/iOS_network/main/rule/China-rule/China-rule.list",
-    "Proxy": "https://raw.githubusercontent.com/elnfnoosm/iOS_network/main/rule/Proxy-rule/Proxy-rule.list",
-    "Reject": "https://raw.githubusercontent.com/elnfnoosm/iOS_network/main/rule/Reject-rule/Reject-rule.list"
+    "China": "https://raw.githubusercontent.com/gqzh568/Rule/main/rule/China-rule/China-rule.list",
+    "Proxy": "https://raw.githubusercontent.com/egqzh568/Rule/main/rule/Proxy-rule/Proxy-rule.list",
+    "Reject": "https://raw.githubusercontent.com/gqzh568/Rule/main/rule/Reject-rule/Reject-rule.list"
   },
   "sources": [
     {"id": "loon_config_pure", "platform": "Loon", "kind": "config", "mode": "once", "repo": "deezertidal/private", "branch": "main", "files": ["Loon_pure.conf"], "required": true, "note": "Loon 精简配置模板"},
